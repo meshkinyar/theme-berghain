@@ -51,7 +51,7 @@ set -l last_command_status $status
     if test "$theme_stash_indicator" = yes; and git_is_stashed
       set list $list $stash
     end
-    if git_is_touched
+    if git_is_touched || not test -z (git_untracked)
       set list $list $warn_color$dirty
     end
     echo -n $list
