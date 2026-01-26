@@ -14,11 +14,12 @@ set -l last_command_status $status
   set -l diverged "⥄"
   set -l dirty    "●"
   set -l stash    "≡"
-  set -l none     "⊘"
+  set -l none     "●"
 
   set -l normal_color     (set_color normal)
   set -l faded_color      (set_color white)
   set -l success_color    (set_color brpurple)
+  set -l clean_color      (set_color brgreen)
   set -l warn_color       (set_color yellow)
   set -l error_color      (set_color $fish_color_error 2> /dev/null; or set_color red --bold)
   set -l directory_color  (set_color cyan 2> /dev/null; or set_color brown)
@@ -57,7 +58,7 @@ set -l last_command_status $status
     echo -n $list
 
     if test -z "$list"
-      echo -n -s (git_ahead $ahead $behind $diverged $none)
+      echo -n -s (git_ahead $ahead $behind $diverged "$clean_color$none$normal_color")
     end
   else
     echo -n -s " " $directory_color $cwd $normal_color
